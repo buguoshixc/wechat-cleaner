@@ -1,0 +1,32 @@
+{
+    "version": 1,
+    "scan_paths": [],
+    "recursive": true,
+    "max_depth": 6,
+    "exclude_patterns": [
+        "Msg/**",
+        "Config/**",
+        "*.db",
+        "*.db-journal",
+        "Thumb/**"
+    ],
+    "include_extensions": [],
+    "min_size_bytes": 0,
+    "max_size_bytes": null,
+    "retention_rule": "keep_original",
+    "deletion": {
+        "method": "dry_run",
+        "confirm_each": true
+    },
+    "hash_verification": {
+        "enabled": true,
+        "algorithm": "sha256",
+        "chunk_size": 65536
+    },
+    "logging": {
+        "level": "INFO",
+        "dir": "%APPDATA%\\wechat-dedup",
+        "max_bytes": 1048576,
+        "backup_count": 3
+    }
+}

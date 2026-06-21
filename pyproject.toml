@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wechat-dedup"
+version = "1.0.0"
+description = "自动扫描并清理微信电脑版重复下载的文件"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+    {name = "wechat-dedup contributors"}
+]
+keywords = ["wechat", "dedup", "duplicate", "cleaner", "windows"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Utilities",
+]
+
+dependencies = [
+    "send2trash>=1.8",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+]
+watch = [
+    "watchdog>=6.0",
+]
+
+[project.scripts]
+wechat-dedup = "wechat_dedup.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
